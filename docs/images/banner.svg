@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="CommitHub — Git Repository Intelligence, Risk Analysis &amp; Integrity Platform">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070b14"/>
+      <stop offset="55%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#0a1628"/>
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="82%" cy="42%" r="36%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGreen" cx="68%" cy="75%" r="28%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="60%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.6" stroke-opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <!-- Base background -->
+  <rect width="1200" height="320" rx="14" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="14" fill="url(#grid)"/>
+  <rect width="1200" height="320" rx="14" fill="url(#glowBlue)"/>
+  <rect width="1200" height="320" rx="14" fill="url(#glowGreen)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="13.5" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Top accent line -->
+  <rect x="0" y="0" width="1200" height="4" rx="2" fill="url(#accentBar)"/>
+
+  <!-- Right-side stylized Git commit graph motif -->
+  <g transform="translate(760, 32)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Subtle card backdrop -->
+    <rect x="0" y="8" width="385" height="240" rx="12" fill="#0d1526" fill-opacity="0.88" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="20" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" letter-spacing="1.2">LIVE COMMIT RISK GRAPH</text>
+    <circle cx="348" cy="30" r="4" fill="#10b981"/>
+    <text x="357" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#10b981">ONNX</text>
+    <line x1="16" y1="46" x2="369" y2="46" stroke="#1e293b" stroke-width="1"/>
+
+    <!-- Branch paths -->
+    <path d="M 48 84 L 48 216" stroke="#334155" stroke-width="2.5"/>
+    <path d="M 48 118 C 48 118, 96 118, 96 146 L 96 184 C 96 202, 48 202, 48 216" fill="none" stroke="#3b82f6" stroke-width="2.2"/>
+    <path d="M 48 84 C 48 84, 134 84, 134 108 L 134 156 C 134 176, 96 176, 96 184" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4"/>
+
+    <!-- Commit nodes -->
+    <circle cx="48" cy="84" r="7" fill="#0b1220" stroke="#10b981" stroke-width="2.5"/>
+    <circle cx="48" cy="118" r="6" fill="#0b1220" stroke="#60a5fa" stroke-width="2.5"/>
+    <circle cx="134" cy="108" r="8" fill="#451a03" stroke="#f59e0b" stroke-width="2.5"/>
+    <circle cx="134" cy="108" r="14" fill="none" stroke="#f59e0b" stroke-opacity="0.35" stroke-width="1.5"/>
+    <circle cx="96" cy="150" r="6" fill="#0b1220" stroke="#3b82f6" stroke-width="2.5"/>
+    <circle cx="96" cy="184" r="6" fill="#0b1220" stroke="#10b981" stroke-width="2.5"/>
+    <circle cx="48" cy="216" r="7" fill="#0b1220" stroke="#10b981" stroke-width="2.5"/>
+
+    <!-- Row annotations -->
+    <rect x="170" y="71" width="194" height="26" rx="6" fill="#111c33" stroke="#1e293b"/>
+    <text x="182" y="88" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#e2e8f0">a8f31c</text>
+    <text x="240" y="88" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#94a3b8">Low risk</text>
+    <rect x="309" y="76" width="46" height="16" rx="8" fill="#064e3b"/>
+    <text x="332" y="88" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#34d399">14%</text>
+
+    <rect x="170" y="106" width="194" height="26" rx="6" fill="#1f1708" stroke="#78350f"/>
+    <text x="182" y="123" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#fde68a">9cc1fa</text>
+    <text x="240" y="123" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#fbbf24">Review</text>
+    <rect x="309" y="111" width="46" height="16" rx="8" fill="#78350f"/>
+    <text x="332" y="123" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#fcd34d">84%</text>
+
+    <rect x="170" y="141" width="194" height="26" rx="6" fill="#111c33" stroke="#1e293b"/>
+    <text x="182" y="158" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#e2e8f0">4d9e10</text>
+    <text x="240" y="158" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#94a3b8">Anomaly</text>
+    <rect x="303" y="146" width="52" height="16" rx="8" fill="#1e3a8a"/>
+    <text x="329" y="158" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#93c5fd">Z=3.4</text>
+
+    <rect x="170" y="176" width="194" height="26" rx="6" fill="#071f1a" stroke="#065f46"/>
+    <text x="182" y="193" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#a7f3d0">SHA-256</text>
+    <text x="239" y="193" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#6ee7b7">Anchored on-chain</text>
+    <circle cx="350" cy="189" r="4" fill="#10b981"/>
+
+    <text x="170" y="226" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#64748b">Chain ID 31337 • Local Hardhat • Audit PDF</text>
+  </g>
+
+  <!-- Left-side brand & title -->
+  <g transform="translate(56, 56)">
+    <!-- Logo mark -->
+    <rect x="0" y="0" width="44" height="44" rx="10" fill="#1d4ed8"/>
+    <rect x="0.75" y="0.75" width="42.5" height="42.5" rx="9.25" fill="none" stroke="#60a5fa" stroke-opacity="0.55" stroke-width="1.2"/>
+    <text x="22" y="29" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="800" fill="#ffffff" letter-spacing="-0.5">CH</text>
+
+    <rect x="58" y="9" width="212" height="26" rx="13" fill="#0f1b33" stroke="#1e3a8a" stroke-width="1"/>
+    <circle cx="74" cy="22" r="4" fill="#10b981"/>
+    <text x="86" y="26" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#93c5fd">LOCAL-FIRST • OPEN SOURCE</text>
+
+    <!-- Title -->
+    <text x="0" y="112" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="56" font-weight="800" fill="#f8fafc" letter-spacing="-1.6">Commit<tspan fill="#38bdf8">Hub</tspan></text>
+
+    <!-- Subtitle -->
+    <text x="0" y="148" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" font-weight="400" fill="#cbd5e1">Git Repository Intelligence, Defect-Risk Scoring,</text>
+    <text x="0" y="176" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" font-weight="400" fill="#cbd5e1">Contributor Anomalies &amp; SHA-256 Chain Verification</text>
+
+    <!-- Tech pills -->
+    <g transform="translate(0, 200)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600">
+      <rect x="0" y="0" width="90" height="28" rx="6" fill="#0f172a" stroke="#334155"/>
+      <text x="45" y="18" text-anchor="middle" fill="#e2e8f0">FastAPI</text>
+
+      <rect x="100" y="0" width="128" height="28" rx="6" fill="#0f172a" stroke="#1d4ed8"/>
+      <text x="164" y="18" text-anchor="middle" fill="#93c5fd">PyTorch • ONNX</text>
+
+      <rect x="238" y="0" width="118" height="28" rx="6" fill="#0f172a" stroke="#334155"/>
+      <text x="297" y="18" text-anchor="middle" fill="#e2e8f0">React + Vite</text>
+
+      <rect x="366" y="0" width="122" height="28" rx="6" fill="#0f172a" stroke="#065f46"/>
+      <text x="427" y="18" text-anchor="middle" fill="#6ee7b7">Hardhat 3</text>
+
+      <rect x="498" y="0" width="104" height="28" rx="6" fill="#0f172a" stroke="#78350f"/>
+      <text x="550" y="18" text-anchor="middle" fill="#fcd34d">Groq AI</text>
+
+      <rect x="612" y="0" width="76" height="28" rx="6" fill="#0f172a" stroke="#334155"/>
+      <text x="650" y="18" text-anchor="middle" fill="#cbd5e1">SQLite</text>
+    </g>
+  </g>
+</svg>

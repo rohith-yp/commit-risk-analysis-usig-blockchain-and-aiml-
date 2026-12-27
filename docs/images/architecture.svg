@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 390" width="980" height="390" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#64748b"/>
+    </marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="980" height="390" rx="14" fill="#090d16"/>
+  <rect x="1" y="1" width="978" height="388" rx="13" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="490" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#f8fafc">CommitHub System Architecture</text>
+  <text x="490" y="50" text-anchor="middle" font-size="11" fill="#94a3b8">Single-service deployable on Render (Docker) or local multi-terminal development</text>
+
+  <!-- CLIENTS -->
+  <rect x="26" y="78" width="166" height="224" rx="10" fill="#0f172a" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="109" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#93c5fd">CLIENTS</text>
+  <rect x="40" y="114" width="138" height="68" rx="7" fill="#111827" stroke="#3b82f6"/>
+  <text x="109" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f8fafc">React + Vite UI</text>
+  <text x="109" y="154" text-anchor="middle" font-size="9.5" fill="#94a3b8">Landing + 10 Dashboard Tabs</text>
+  <text x="109" y="168" text-anchor="middle" font-size="9.5" fill="#60a5fa">frontend/ (port 5173 or /)</text>
+
+  <rect x="40" y="198" width="138" height="62" rx="7" fill="#111827" stroke="#334155"/>
+  <text x="109" y="220" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f8fafc">VS Code Extension</text>
+  <text x="109" y="236" text-anchor="middle" font-size="9.5" fill="#94a3b8">12 numeric metrics only</text>
+  <text x="109" y="250" text-anchor="middle" font-size="9.5" fill="#94a3b8">POST /predict</text>
+
+  <!-- FASTAPI CORE -->
+  <rect x="234" y="78" width="510" height="284" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.4"/>
+  <text x="489" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#6ee7b7">FASTAPI BACKEND (app/main.py · port 8000)</text>
+
+  <rect x="250" y="114" width="478" height="28" rx="6" fill="#111827" stroke="#334155"/>
+  <text x="489" y="132" text-anchor="middle" font-size="10" fill="#cbd5e1">CORS Middleware  ·  Optional X-API-Key Auth  ·  Sliding-Window Rate Limiter  ·  SPA Static Serving</text>
+
+  <!-- Row 1 Services -->
+  <rect x="250" y="154" width="150" height="64" rx="7" fill="#111827" stroke="#38bdf8"/>
+  <text x="325" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">Git Engine</text>
+  <text x="325" y="191" text-anchor="middle" font-size="9.3" fill="#94a3b8">Safe clone (--no-checkout)</text>
+  <text x="325" y="205" text-anchor="middle" font-size="9.3" fill="#94a3b8">Merges, renames, diffs, cache</text>
+
+  <rect x="414" y="154" width="150" height="64" rx="7" fill="#111827" stroke="#10b981"/>
+  <text x="489" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">ONNX Risk Engine</text>
+  <text x="489" y="191" text-anchor="middle" font-size="9.3" fill="#94a3b8">jit/features.py (12 → 17)</text>
+  <text x="489" y="205" text-anchor="middle" font-size="9.3" fill="#6ee7b7">model.onnx (SHA-256 checked)</text>
+
+  <rect x="578" y="154" width="150" height="64" rx="7" fill="#111827" stroke="#f59e0b"/>
+  <text x="653" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">Contributors &amp; Hotspots</text>
+  <text x="653" y="191" text-anchor="middle" font-size="9.3" fill="#94a3b8">.mailmap · co-change map</text>
+  <text x="653" y="205" text-anchor="middle" font-size="9.3" fill="#fcd34d">MAD Z-score &amp; IQR anomalies</text>
+
+  <!-- Row 2 Services -->
+  <rect x="250" y="232" width="150" height="64" rx="7" fill="#111827" stroke="#a78bfa"/>
+  <text x="325" y="254" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">Groq AI Service</text>
+  <text x="325" y="269" text-anchor="middle" font-size="9.3" fill="#94a3b8">Consent gate + redaction</text>
+  <text x="325" y="283" text-anchor="middle" font-size="9.3" fill="#c4b5fd">Server .env · SQLite cache</text>
+
+  <rect x="414" y="232" width="150" height="64" rx="7" fill="#111827" stroke="#38bdf8"/>
+  <text x="489" y="254" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">SHA-256 &amp; Chain Bridge</text>
+  <text x="489" y="269" text-anchor="middle" font-size="9.3" fill="#94a3b8">Canonical JSON + SHA-256</text>
+  <text x="489" y="283" text-anchor="middle" font-size="9.3" fill="#7dd3fc">Decode, verify, tamper check</text>
+
+  <rect x="578" y="232" width="150" height="64" rx="7" fill="#111827" stroke="#94a3b8"/>
+  <text x="653" y="254" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">Audit PDF Exporter</text>
+  <text x="653" y="269" text-anchor="middle" font-size="9.3" fill="#94a3b8">Headless Chrome / Chromium</text>
+  <text x="653" y="283" text-anchor="middle" font-size="9.3" fill="#cbd5e1">GET /api/reports/audit-pdf</text>
+
+  <!-- DB Strip -->
+  <rect x="250" y="310" width="478" height="38" rx="7" fill="#0b1120" stroke="#0284c7"/>
+  <text x="489" y="327" text-anchor="middle" font-size="10.8" font-weight="700" fill="#7dd3fc">SQLite Database (data/jit_intelligence.db · WAL mode)</text>
+  <text x="489" y="340" text-anchor="middle" font-size="9.2" fill="#94a3b8">repositories · analysis_runs · commit_analyses · file_analyses · anomalies · ai_cache · integrity_reports · blockchain_records</text>
+
+  <!-- EXTERNAL / RUNTIME -->
+  <rect x="786" y="78" width="168" height="284" rx="10" fill="#0f172a" stroke="#475569" stroke-width="1.4"/>
+  <text x="870" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#cbd5e1">RUNTIME &amp; EXTERNAL</text>
+
+  <rect x="800" y="114" width="140" height="58" rx="7" fill="#111827" stroke="#334155"/>
+  <text x="870" y="138" text-anchor="middle" font-size="10.8" font-weight="700" fill="#f8fafc">Git Repositories</text>
+  <text x="870" y="153" text-anchor="middle" font-size="9.2" fill="#94a3b8">Local disk or public HTTPS</text>
+  <text x="870" y="164" text-anchor="middle" font-size="8.6" fill="#64748b">data/cloned_repos/</text>
+
+  <rect x="800" y="186" width="140" height="58" rx="7" fill="#111827" stroke="#334155"/>
+  <text x="870" y="210" text-anchor="middle" font-size="10.8" font-weight="700" fill="#f8fafc">Groq Cloud API</text>
+  <text x="870" y="225" text-anchor="middle" font-size="9.2" fill="#94a3b8">openai/gpt-oss-120b</text>
+  <text x="870" y="236" text-anchor="middle" font-size="8.6" fill="#c4b5fd">Opt-in · HTTPS · Redacted</text>
+
+  <rect x="800" y="258" width="140" height="84" rx="7" fill="#111827" stroke="#38bdf8"/>
+  <text x="870" y="280" text-anchor="middle" font-size="10.8" font-weight="700" fill="#f8fafc">Hardhat 3 Chain</text>
+  <text x="870" y="295" text-anchor="middle" font-size="9.2" fill="#7dd3fc">Solidity 0.8.28 · ethers v6</text>
+  <text x="870" y="309" text-anchor="middle" font-size="9.2" fill="#94a3b8">Chain ID 31337 (:8545)</text>
+  <text x="870" y="324" text-anchor="middle" font-size="8.6" fill="#64748b">Hashes &amp; IDs only (no code)</text>
+
+  <!-- ARROWS -->
+  <line x1="178" y1="148" x2="232" y2="148" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#ab)"/>
+  <line x1="178" y1="229" x2="232" y2="186" stroke="#64748b" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="728" y1="186" x2="798" y2="143" stroke="#64748b" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="728" y1="264" x2="798" y2="215" stroke="#64748b" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="728" y1="264" x2="798" y2="300" stroke="#38bdf8" stroke-width="1.7" marker-end="url(#ab)"/>
+</svg>
