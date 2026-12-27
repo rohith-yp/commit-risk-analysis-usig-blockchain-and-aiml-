@@ -1,5 +1,6 @@
 """HTTP API for Just-In-Time defect prediction on Apache commits."""
 
+import asyncio
 import logging
 import os
 import secrets
@@ -9,6 +10,7 @@ from collections import deque
 from contextlib import asynccontextmanager
 from pathlib import Path
 
+import httpx
 import pandas as pd
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -59,6 +61,35 @@ class Prediction(BaseModel):
     model_version: str
 
 
+def _resolve_keep_alive_url() -> str | None:
+    """Return the health URL to ping when keep-alive is enabled, or None when disabled."""
+    explicit = os.environ.get("KEEP_ALIVE_URL", "").strip()
+    if explicit:
+        return explicit if explicit.startswith(("http://", "https://")) else None
+    enabled = os.environ.get("ENABLE_KEEP_ALIVE", "").strip().lower() in {"1", "true", "yes", "on"}
+    if not enabled:
+        return None
+    render_url = os.environ.get("RENDER_EXTERNAL_URL", "").strip().rstrip("/")
+    if render_url.startswith(("http://", "https://")):
+        return f"{render_url}/health"
+    return None
+
+
+async def _keep_alive_loop(url: str, interval_seconds: int) -> None:
+    """Periodically ping the public /health endpoint while the process is running."""
+    logger.info("Keep-alive enabled: pinging %s every %ss", url, interval_seconds)
+    async with httpx.AsyncClient(timeout=15.0) as client:
+        while True:
+            await asyncio.sleep(interval_seconds)
+            try:
+                resp = await client.get(url)
+                logger.debug("Keep-alive ping %s -> %s", url, resp.status_code)
+            except asyncio.CancelledError:
+                raise
+            except Exception as exc:
+                logger.warning("Keep-alive ping to %s failed: %s", url, exc)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     load_dotenv_file()
@@ -66,7 +97,22 @@ async def lifespan(app: FastAPI):
     app.state.model, app.state.metadata = load_artifacts(model_dir)
     init_db()
     logger.info("Loaded model %s", app.state.metadata["model_version"])
-    yield
+
+    keep_alive_task: asyncio.Task[None] | None = None
+    keep_alive_url = _resolve_keep_alive_url()
+    if keep_alive_url:
+        raw_interval = os.environ.get("KEEP_ALIVE_INTERVAL_SECONDS", "600").strip()
+        try:
+            interval = max(60, int(raw_interval))
+        except ValueError:
+            interval = 600
+        keep_alive_task = asyncio.create_task(_keep_alive_loop(keep_alive_url, interval))
+    try:
+        yield
+    finally:
+        if keep_alive_task is not None:
+            keep_alive_task.cancel()
+            await asyncio.gather(keep_alive_task, return_exceptions=True)
 
 
 def require_api_key(x_api_key: str | None = Header(default=None)) -> None:
