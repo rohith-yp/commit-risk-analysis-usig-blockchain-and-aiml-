@@ -3,4 +3,16 @@
 !jit/
 !app/
 !artifacts/
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/tsconfig.json
+!frontend/vite.config.ts
+!frontend/src/
+!blockchain/package.json
+!blockchain/package-lock.json
+!blockchain/scripts/
 **/__pycache__/
+**/node_modules/
+.env
+data/

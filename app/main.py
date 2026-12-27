@@ -11,9 +11,22 @@ from pathlib import Path
 
 import pandas as pd
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
-from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.config import load_dotenv_file
+from app.database.connection import init_db
+from app.routers import ai as ai_router
+from app.routers import blockchain as blockchain_router
+from app.routers import commits as commits_router
+from app.routers import contributors as contributors_router
+from app.routers import files as files_router
+from app.routers import history as history_router
+from app.routers import integrity as integrity_router
+from app.routers import reports as reports_router
+from app.routers import repositories as repositories_router
 from jit.artifacts import load_artifacts
 from jit.features import RAW_FEATURES
 
@@ -48,8 +61,10 @@ class Prediction(BaseModel):
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    load_dotenv_file()
     model_dir = Path(os.environ.get("MODEL_DIR", "artifacts"))
     app.state.model, app.state.metadata = load_artifacts(model_dir)
+    init_db()
     logger.info("Loaded model %s", app.state.metadata["model_version"])
     yield
 
@@ -121,6 +136,23 @@ def create_app() -> FastAPI:
     per_minute = int(os.environ.get("RATE_LIMIT_PER_MIN", "60"))
     app.state.rate_limiter = RateLimiter(per_minute) if per_minute > 0 else None
 
+    default_origins = (
+        "http://localhost:5173,http://127.0.0.1:5173,"
+        "http://localhost:3000,http://127.0.0.1:3000"
+    )
+    allowed_origins = [
+        origin.strip()
+        for origin in os.environ.get("CORS_ORIGINS", default_origins).split(",")
+        if origin.strip()
+    ]
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=allowed_origins,
+        allow_credentials=False,
+        allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
+        allow_headers=["Content-Type", "X-API-Key"],
+    )
+
     @app.exception_handler(Exception)
     async def unhandled_exception(request: Request, exc: Exception) -> JSONResponse:
         logger.exception("Unhandled error on %s", request.url.path)
@@ -144,6 +176,32 @@ def create_app() -> FastAPI:
             threshold=metadata["threshold"],
             model_version=metadata["model_version"],
         )
+
+    protected = [Depends(require_api_key), Depends(rate_limit)]
+    app.include_router(repositories_router.router, dependencies=protected)
+    app.include_router(ai_router.router, dependencies=protected)
+    app.include_router(blockchain_router.router, dependencies=protected)
+    app.include_router(commits_router.router, dependencies=protected)
+    app.include_router(contributors_router.router, dependencies=protected)
+    app.include_router(files_router.router, dependencies=protected)
+    app.include_router(history_router.router, dependencies=protected)
+    app.include_router(integrity_router.router, dependencies=protected)
+    app.include_router(reports_router.router, dependencies=protected)
+
+    frontend_dist = Path(__file__).resolve().parent.parent / "frontend" / "dist"
+    if (frontend_dist / "index.html").is_file():
+        assets_dir = frontend_dist / "assets"
+        if assets_dir.is_dir():
+            app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="assets")
+
+        @app.get("/{full_path:path}", include_in_schema=False)
+        def serve_spa(full_path: str):
+            if full_path.startswith(("api/", "docs", "redoc", "openapi.json", "health", "predict")):
+                raise HTTPException(status_code=404, detail="Not Found")
+            candidate = (frontend_dist / full_path).resolve()
+            if full_path and frontend_dist.resolve() in candidate.parents and candidate.is_file():
+                return FileResponse(str(candidate))
+            return FileResponse(str(frontend_dist / "index.html"))
 
     return app
 

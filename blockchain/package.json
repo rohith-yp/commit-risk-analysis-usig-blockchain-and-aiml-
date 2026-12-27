@@ -1,0 +1,19 @@
+{
+  "name": "jit-commit-integrity-blockchain",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "compile": "hardhat compile",
+    "node": "hardhat node --hostname 127.0.0.1 --port 8545",
+    "deploy": "node scripts/deploy.mjs",
+    "test": "node scripts/test_contract.mjs"
+  },
+  "devDependencies": {
+    "hardhat": "^3.25.0",
+    "solc": "0.8.28"
+  },
+  "dependencies": {
+    "ethers": "^6.18.0"
+  }
+}

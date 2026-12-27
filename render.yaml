@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: commithub
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: MODEL_DIR
+        value: /srv/artifacts
+      - key: DATABASE_PATH
+        value: /srv/data/jit_intelligence.db
+      - key: CLONED_REPOS_DIR
+        value: /srv/data/cloned_repos
+      - key: CHROMIUM_PATH
+        value: /usr/bin/chromium
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: GROQ_MAX_DIFF_BYTES
+        value: "24000"
+      - key: RATE_LIMIT_PER_MIN
+        value: "60"
+      - key: ALLOWED_GIT_HOSTS
+        value: github.com,gitlab.com,bitbucket.org
+      # Set these secret values manually in the Render Dashboard (never commit them):
+      - key: GROQ_API_KEY
+        sync: false
+      - key: API_KEY
+        sync: false
+      # Optional: point to an Ethereum Sepolia RPC URL + deployed contract address for persistent blockchain:
+      - key: HARDHAT_RPC_URL
+        sync: false
+      - key: INTEGRITY_CONTRACT_ADDRESS
+        sync: false
+    # NOTE: Persistent disks require a paid Render Starter+ plan.
+    # Uncomment below if upgrading from Free tier so SQLite history survives restarts:
+    # disk:
+    #   name: commithub-data
+    #   mountPath: /srv/data
+    #   sizeGB: 2
