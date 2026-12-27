@@ -240,27 +240,6 @@ cd blockchain && npm run deploy
 
 Open **`http://127.0.0.1:5173`** in your browser (or **`http://127.0.0.1:8000/docs`** for Swagger API docs).
 
----
-
-## ☁️ Deploy on Render
-
-This repository includes a single-service **`Dockerfile`** and **`render.yaml`** Blueprint (FastAPI serves both the API and the compiled React SPA, with Chromium included for Audit PDF export).
-
-1. In Render, choose **New → Blueprint** and connect this GitHub repository.
-2. Render reads [`render.yaml`](render.yaml) automatically.
-3. Set any secret env vars manually in the Render Dashboard (**never** commit them):
-   - `GROQ_API_KEY` *(optional — enables AI Commit Explanation)*
-   - `API_KEY` *(optional — protects `POST /predict` via `X-API-Key`)*
-   - `HARDHAT_RPC_URL` & `INTEGRITY_CONTRACT_ADDRESS` *(optional — point to Ethereum Sepolia for persistent public anchoring)*
-4. Health check path is `/health`.
-
-**Free Tier notes to expect:**
-- **Spin-down:** Render Free Tier spins down after **15 minutes** of inactivity (not 5 min). The next request wakes it in ~30–60 seconds.
-- **Resources:** 512 MB RAM and ephemeral disk — SQLite analysis history resets on sleep/restart unless you upgrade to a paid plan and uncomment the persistent `disk:` block in `render.yaml`.
-- **Blockchain:** A local Hardhat node does not run inside the single web container. Leave `HARDHAT_RPC_URL` unset (UI honestly reports `DISCONNECTED`), or connect a Sepolia RPC URL.
-
----
-
 ## 🔌 API Endpoint Reference
 
 | Group | Method & Path | Purpose |
